@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاضرة تجريبية · معيدك AK</title>
+<meta name="description" content="جرّب معيدك من غير حساب: محاضرة تجريبية عن تطبيع قواعد البيانات بملخص وشرح ومصطلحات وأسئلة.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#F2ECFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy", "بشمهندس عامر كريم", "Amer Karim", "Eng. Amer Karim", "عامر كريم", "AK125"],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": ["Web development", "JavaScript", "Physics simulations", "Mathematics", "Chemistry", "Engineering calculations", "Educational technology", "3D graphics (three.js)"],
+  "sameAs": ["https://cv-amer.vercel.app/", "https://github.com/amerkarim114-hab", "https://github.com/amerkarimhm", "https://www.youtube.com/@Elfolazy", "https://www.instagram.com/amer_karim181/", "https://www.facebook.com/eng.amer.karim.eg", "https://huggingface.co/AmerKarim114", "https://sites.google.com/view/engamerkarim", "https://amer-karim-projects.pages.dev/", "https://eng-amer-karim.vercel.app/all-projects/"]
+}
+</script>
+</head>
+<body data-page="demo">
+<header id="site-header" class="site-header"></header>
+<main class="page">
+<section class="wrap">
+  <div class="demo-note">
+    <strong>محاضرة تجريبية.</strong> دي محاضرة مكتوبة مخصوص للتجربة (تطبيع قواعد البيانات). كل حاجة تحتها اتولدت من نصها —
+    <a href="register.html">اعمل حساب</a> عشان ترفع محاضراتك إنت.
+  </div>
+  <div id="lecture-body"><p class="hint">بنجهز التجربة…</p></div>
+</section>
+<script type="text/plain" id="demo-text">
+المحاضرة الرابعة — تطبيع قواعد البيانات
+
+مقدمة
+قاعدة البيانات العلائقية بتخزن البيانات في جداول، وكل جدول بيتكون من صفوف وأعمدة. التطبيع هو عملية تنظيم الجداول عشان نقلل تكرار البيانات ونمنع مشاكل التحديث. لو البيانات متكررة في أكتر من مكان، أي تعديل لازم يتعمل في كل نسخة، وده بيعمل تعارض في البيانات.
+
+الصورة الطبيعية الأولى 1NF
+الصورة الطبيعية الأولى بتشترط إن كل خلية في الجدول تحتوي على قيمة واحدة بس، يعني قيمة ذرية. لو عمود فيه أرقام تليفونات متعددة في نفس الخلية، الجدول ده مش في 1NF. الحل إننا نفصل كل رقم في صف مستقل أو نعمل جدول تاني للأرقام.
+
+الصورة الطبيعية الثانية 2NF
+الصورة الثانية بتمنع الاعتماد الجزئي على المفتاح المركب. لو الجدول فيه مفتاح مركب من عمودين، وأي عمود غير مفتاحي بيعتمد على جزء واحد بس من المفتاح، يبقى في خرق لـ 2NF. مثال: جدول تسجيل الطالب في مادة، المفتاح المركب هو رقم الطالب ورقم المادة، واسم المادة بيعتمد على رقم المادة بس.
+
+الصورة الطبيعية الثالثة 3NF
+الصورة الثالثة بتمنع الاعتماد الانتقالي، يعني عمود غير مفتاحي بيعتمد على عمود غير مفتاحي تاني. لو رقم القسم بيحدد اسم القسم، ورقم الطالب بيحدد رقم القسم، يبقى اسم القسم بيعتمد انتقاليا على رقم الطالب. الحل إننا ننقل بيانات القسم لجدول مستقل.
+
+خاتمة
+التطبيع بيقلل التكرار لكن ممكن يزود عدد الجداول وعمليات الربط. عشان كده في أنظمة القراءة الكتير بنستخدم إلغاء التطبيع Denormalization عشان نسرع الاستعلامات، وبندفع التمن في مساحة التخزين ووقت التحديث.
+</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">AK</span>
+      <div>
+        <strong>معيدك — Mo3eedak AK</strong>
+        <p>مساعدك الأكاديمي · من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a></p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="روابط">
+      <a href="docs.html">التوثيق</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+      <a href="demo.html">محاضرة تجريبية</a>
+    </nav>
+    <p class="footer-credit">الفكرة مستوحاة من منصة «المعيد» (<a href="https://mo3eed.mo3eed.workers.dev/" rel="noopener nofollow">mo3eed.mo3eed.workers.dev</a>) — التصميم والكود والكلام هنا كله جديد، من غير نسخ كود أو محتوى.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/analyze.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+</body>
+</html>

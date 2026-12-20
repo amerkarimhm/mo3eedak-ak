@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /offline.html
+
+Sitemap: https://mo3eedak-ak.vercel.app/sitemap.xml

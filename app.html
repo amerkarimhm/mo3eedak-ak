@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرئيسية · معيدك AK</title>
+<meta name="description" content="لوحة معيدك AK: ارفع محاضرة جديدة، شوف محاضراتك المحفوظة، وآخر محاضرات مكتبة كليتك.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#F2ECFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy", "بشمهندس عامر كريم", "Amer Karim", "Eng. Amer Karim", "عامر كريم", "AK125"],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": ["Web development", "JavaScript", "Physics simulations", "Mathematics", "Chemistry", "Engineering calculations", "Educational technology", "3D graphics (three.js)"],
+  "sameAs": ["https://cv-amer.vercel.app/", "https://github.com/amerkarim114-hab", "https://github.com/amerkarimhm", "https://www.youtube.com/@Elfolazy", "https://www.instagram.com/amer_karim181/", "https://www.facebook.com/eng.amer.karim.eg", "https://huggingface.co/AmerKarim114", "https://sites.google.com/view/engamerkarim", "https://amer-karim-projects.pages.dev/", "https://eng-amer-karim.vercel.app/all-projects/"]
+}
+</script>
+</head>
+<body data-page="app">
+<header id="site-header" class="site-header"></header>
+<main class="page">
+<section class="wrap dash">
+  <div class="dash-head">
+    <div>
+      <h1 id="greeting">أهلًا</h1>
+      <p class="lead" id="subline"></p>
+    </div>
+    <p class="usage-pill" id="usage-line"></p>
+  </div>
+
+  <section class="panel upload-panel">
+    <div class="panel-head">
+      <h2>محاضرة جديدة</h2>
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="file" type="button">ارفع ملف</button>
+        <button class="mode-tab" data-mode="text" type="button">الصق نص</button>
+      </div>
+    </div>
+    <form id="upload-form" novalidate>
+      <div class="grid-2">
+        <div class="field">
+          <label for="lecture-title">اسم المحاضرة *</label>
+          <input id="lecture-title" type="text" placeholder="مثال: المحاضرة ٤ — التطبيع" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="lecture-course">المادة</label>
+          <select id="lecture-course"></select>
+        </div>
+      </div>
+      <div id="file-mode" class="drop">
+        <label class="drop-inner" for="lecture-file">
+          <span class="drop-icon" aria-hidden="true">⇪</span>
+          <span class="drop-title">اختار ملف المحاضرة</span>
+          <span class="hint">PDF أو نص (txt / md) — لحد ١٥ ميجا و٢٠٠ صفحة. الصور الممسوحة مش بتتقري في النسخة دي.</span>
+        </label>
+        <input id="lecture-file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" hidden>
+        <p id="file-name" class="file-name"></p>
+      </div>
+      <div id="text-mode" hidden>
+        <div class="field">
+          <label for="lecture-text">نص المحاضرة</label>
+          <textarea id="lecture-text" rows="9" placeholder="الصق نص المحاضرة هنا…"></textarea>
+        </div>
+        <div class="field">
+          <label for="course-other">اسم المادة لو مش في القايمة</label>
+          <input id="course-other" type="text" maxlength="60">
+        </div>
+      </div>
+      <div class="form-msg" role="alert"></div>
+      <button class="btn btn-primary" id="run-btn" type="button">لخّص المحاضرة</button>
+      <p class="status" id="process-status" hidden></p>
+    </form>
+  </section>
+
+  <section class="stats-row">
+    <div class="stat-card"><span class="stat-num" id="count-lectures">0</span><span class="stat-label">محاضرة محفوظة</span></div>
+    <div class="stat-card"><span class="stat-num" id="count-words">0</span><span class="stat-label">كلمة اتلخصت</span></div>
+    <div class="stat-card"><span class="stat-num">4</span><span class="stat-label">مخرجات لكل محاضرة</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>محاضراتي</h2>
+      <input id="search-lectures" class="search" type="search" placeholder="ابحث باسم المحاضرة أو المادة" aria-label="بحث في محاضراتي">
+    </div>
+    <div id="my-lectures" class="cards"></div>
+    <div id="empty-lectures" class="empty" hidden>
+      <h3>لسه مفيش محاضرات</h3>
+      <p>ارفع أول محاضرة من الفوق، أو <a href="demo.html">شوف محاضرة تجريبية</a> الأول.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>من مكتبة الكلية</h2>
+      <a class="btn btn-ghost btn-sm" href="library.html">المكتبة كلها</a>
+    </div>
+    <div id="library-preview" class="cards"></div>
+  </section>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">AK</span>
+      <div>
+        <strong>معيدك — Mo3eedak AK</strong>
+        <p>مساعدك الأكاديمي · من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a></p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="روابط">
+      <a href="docs.html">التوثيق</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+      <a href="demo.html">محاضرة تجريبية</a>
+    </nav>
+    <p class="footer-credit">الفكرة مستوحاة من منصة «المعيد» (<a href="https://mo3eed.mo3eed.workers.dev/" rel="noopener nofollow">mo3eed.mo3eed.workers.dev</a>) — التصميم والكود والكلام هنا كله جديد، من غير نسخ كود أو محتوى.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/analyze.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+</body>
+</html>

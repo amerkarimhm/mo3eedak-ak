@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التوثيق · معيدك AK</title>
+<meta name="description" content="التوثيق الكامل لمعيدك AK: طريقة العمل، المحرك، الحدود ورسايل الأخطاء، الخصوصية، التقنية، والتغييرات.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#F2ECFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy", "بشمهندس عامر كريم", "Amer Karim", "Eng. Amer Karim", "عامر كريم", "AK125"],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": ["Web development", "JavaScript", "Physics simulations", "Mathematics", "Chemistry", "Engineering calculations", "Educational technology", "3D graphics (three.js)"],
+  "sameAs": ["https://cv-amer.vercel.app/", "https://github.com/amerkarim114-hab", "https://github.com/amerkarimhm", "https://www.youtube.com/@Elfolazy", "https://www.instagram.com/amer_karim181/", "https://www.facebook.com/eng.amer.karim.eg", "https://huggingface.co/AmerKarim114", "https://sites.google.com/view/engamerkarim", "https://amer-karim-projects.pages.dev/", "https://eng-amer-karim.vercel.app/all-projects/"]
+}
+</script>
+</head>
+<body data-page="docs">
+<header id="site-header" class="site-header"></header>
+<main class="page">
+<section class="wrap doc">
+  <h1>التوثيق الكامل</h1>
+  <p class="lead">كل حاجة عن معيدك AK: إيه هو، إزاي بيشتغل من جوه، حدوده، وازاي بياناتك بتتخزن.</p>
+
+  <nav class="doc-nav" aria-label="محتويات التوثيق">
+    <a href="#what">١ · إيه هو</a>
+    <a href="#how">٢ · إزاي بيشتغل</a>
+    <a href="#engine">٣ · المحرك</a>
+    <a href="#limits">٤ · الحدود والأخطاء</a>
+    <a href="#data">٥ · البيانات والخصوصية</a>
+    <a href="#library">٦ · مكتبة الكلية</a>
+    <a href="#pwa">٧ · التطبيق على الموبايل</a>
+    <a href="#tech">٨ · التقنية والملفات</a>
+    <a href="#changelog">٩ · التغييرات</a>
+    <a href="#credits">١٠ · الحقوق والإسناد</a>
+  </nav>
+
+  <h2 id="what">١ · إيه هو معيدك</h2>
+  <p>معيدك مساعد دراسي عربي: بتاخد محاضرة (ملف PDF أو نص)، وبيطلعلك منها أربع حاجات — <strong>ملخص</strong>، <strong>شرح مقسّم بالأقسام</strong>، <strong>مصطلحات</strong> مع الجملة اللي بتعرّفها، و<strong>أسئلة مراجعة</strong> (اختيار من متعدد، صح/خطأ، وأسئلة مقالية قصيرة) مع الإجابة والمصدر من المحاضرة نفسها.</p>
+  <p>الهدف إنك تراجع أسرع من غير ما تسيب المحاضرة: كل جملة في الملخص وكل إجابة سؤال مأخوذة من نصك إنت، مش من معرفة عامة.</p>
+
+  <h2 id="how">٢ · إزاي بيشتغل</h2>
+  <ol class="doc-steps">
+    <li><strong>تسجيل:</strong> اسم، إيميل، باسورد، جامعتك وكليتك وسنتك وموادك. المواد دي بتظهرلك في قايمة المادة وقت رفع أي محاضرة.</li>
+    <li><strong>رفع:</strong> ملف PDF أو نص، أو تلصق النص مباشرة.</li>
+    <li><strong>قراءة:</strong> الـ PDF بيتقرا صفحة صفحة في المتصفح نفسه، والنص بيتجمع بالترتيب.</li>
+    <li><strong>تحليل:</strong> المحرك بيقسّم النص جمل، بيرشّح المصطلحات، بيختار أهم الجمل، وبيبني الأسئلة.</li>
+    <li><strong>حفظ:</strong> المحاضرة ونتايجها بتتحفظ في حسابك على الجهاز، وتقدر تفتحها في أي وقت أو تنزّلها ملف Markdown.</li>
+  </ol>
+
+  <h2 id="engine">٣ · المحرك — وإيه اللي مش بيعمله</h2>
+  <p>المحرك مكتوب من الصفر بالجافاسكريبت، وبيشتغل على أربع خطوات:</p>
+  <ul class="points">
+    <li><strong>تنظيف:</strong> بيشيل التشكيل والتطويل، ويوحّد شكل الحروف للمقارنة، ويستبعد السطور المتكررة (هيدر/فوتر وأرقام الصفحات).</li>
+    <li><strong>تقسيم:</strong> جمل وأقسام. العنوان بيتعرف من طول السطر وشكله (سطر قصير من غير نقطة، أو مرقّم، أو بحروف كبيرة).</li>
+    <li><strong>ترجيح:</strong> كل جملة بتاخد درجة من أهمية كلماتها (TF-IDF مبسّط)، ومكانها في المحاضرة، وطولها، وهل فيها تعريف أو رقم.</li>
+    <li><strong>بناء المخرجات:</strong> الملخص = أعلى الجمل درجة بترتيبها الأصلي. المصطلحات = أكثر العبارات تكرارًا بعد استبعاد الكلمات الشائعة. الأسئلة = جمل من المحاضرة بتتحول لسؤال بفراغ أو صح/خطأ، والإجابة دايمًا من النص.</li>
+  </ul>
+  <p class="callout"><strong>بصراحة:</strong> النسخة دي <strong>مش</strong> بتستخدم ذكاء اصطناعي توليدي. يعني مفيش «إعادة صياغة» أو شرح بكلام جديد — كله استخلاص من محاضراتك. وده مقصود: مفيش معلومة بتتألف، ومفيش احتمال إن الإجابة تطلع غلط من برّه المحاضرة.</p>
+
+  <h2 id="limits">٤ · الحدود ورسايل الأخطاء</h2>
+  <table class="doc-table">
+    <thead><tr><th>الحاجة</th><th>الحد</th><th>الرسالة اللي بتظهر</th></tr></thead>
+    <tbody>
+      <tr><td>نوع الملف</td><td>PDF · TXT · MD</td><td>«الملف لازم يكون PDF أو نص… الصور مش مدعومة في النسخة دي.»</td></tr>
+      <tr><td>حجم الملف</td><td>١٥ ميجا</td><td>«الملف أكبر من ١٥ ميجا. قسّمه أو ارفع الجزء المهم.»</td></tr>
+      <tr><td>عدد الصفحات</td><td>٢٠٠ صفحة</td><td>الصفحات الزيادة بتتقرا لأول ٢٠٠ وبس.</td></tr>
+      <tr><td>طول النص</td><td>١٢٠٬٠٠٠ حرف</td><td>«النص أطول من 120,000 حرف. ارفع محاضرة واحدة في المرة.»</td></tr>
+      <tr><td>أقل نص</td><td>٦٠ كلمة</td><td>«النص قصير جدًا للمعالجة…»</td></tr>
+      <tr><td>الاستخدام اليومي</td><td>٦ محاضرات</td><td>«خلصت حد اليوم (٦ محاضرات). الحد بيتجدد بعد نص الليل.»</td></tr>
+      <tr><td>الباسورد</td><td>٨ حروف</td><td>«الباسورد لازم ٨ حروف على الأقل.»</td></tr>
+      <tr><td>المحاضرات المحفوظة</td><td>٢٠٠ محاضرة</td><td>«وصلت لحد ٢٠٠ محاضرة محفوظة. امسح بعض القديم.»</td></tr>
+    </tbody>
+  </table>
+  <p>كل رسالة خطأ بتظهر جنب الحقل اللي فيه المشكلة أو فوق زرار التشغيل، ومفيش حاجة بتضيع منك لو العملية فشلت.</p>
+
+  <h2 id="data">٥ · البيانات والخصوصية</h2>
+  <p>الحساب والمحاضرات ونتايج التحليل كلهم متخزنين في <strong>متصفحك إنت</strong> (localStorage)، ومش بيتبعتوا لأي سيرفر. الباسورد بيتخزن مشفّر بـ PBKDF2-SHA256 مع ملح عشوائي لكل حساب، ومش بيتحفظ كنص.</p>
+  <p>الاستثناء الوحيد: أول مرة تقرا PDF، المتصفح بينزّل مكتبة قراءة الـ PDF (pdf.js) من شبكة توصيل عامة. الملف نفسه مبيتبعتش لأي مكان — بيتقرا على جهازك.</p>
+  <p>يعني: لو مسحت بيانات المتصفح، حسابك ومحاضراتك بيروحوا معاها. عشان كده في صفحة «حسابي» زرار <strong>تنزيل نسخة من بياناتي</strong> بينزّلك كل حاجة في ملف JSON.</p>
+
+  <h2 id="library">٦ · مكتبة الكلية</h2>
+  <p>أي محاضرة تقدر تشاركها مع كليتك بزر واحد. المشاركة اختيارية وبترجع فيها في أي وقت. المحاضرات المشتركة بتظهر لطلاب نفس الكلية على نفس الجهاز، واسم صاحبها مش بيظهر — العنوان والمادة والملخص بس.</p>
+  <p>المكتبة بتشتغل على الجهاز الواحد في النسخة دي. لو عايز مكتبة بين أجهزة وطلاب مختلفين، ده محتاج قاعدة بيانات على سيرفر — وده قرار منفصل.</p>
+
+  <h2 id="pwa">٧ · التطبيق على الموبايل</h2>
+  <p>معيدك قابل للتثبيت كتطبيق: من قايمة المتصفح اختار «إضافة للشاشة الرئيسية» (أو زرار التثبيت في صفحة الدخول). التطبيق بيفتح من غير شريط المتصفح، وفيه صفحة «مفيش نت» لو النت قطع.</p>
+
+  <h2 id="tech">٨ · التقنية والملفات</h2>
+  <ul class="points">
+    <li><strong>بدون أي فريموورك:</strong> HTML + CSS + JavaScript عادي، من غير خطوة بناء.</li>
+    <li><code>assets/js/analyze.js</code> — محرك التحليل (ملخص، شرح، مصطلحات، بطاقات، أسئلة).</li>
+    <li><code>assets/js/core.js</code> — الحسابات، التخزين، الكتالوج، الحدود اليومية.</li>
+    <li><code>assets/js/pdfx.js</code> — قراءة الـ PDF والنصوص.</li>
+    <li><code>assets/js/ui.js</code> — كل صفحات الموقع.</li>
+    <li><code>assets/css/style.css</code> — التصميم (فاتح، لافندر، RTL).</li>
+    <li><code>sw.js</code> + <code>manifest.webmanifest</code> — التثبيت والعمل من غير نت.</li>
+  </ul>
+
+  <h2 id="changelog">٩ · التغييرات</h2>
+  <div class="changelog">
+    <h3>v1.0 — ٢٠ ديسمبر ٢٠٢٦</h3>
+    <ul class="points">
+      <li>أول إصدار: حسابات، رفع PDF ونص، ملخص، شرح، مصطلحات، بطاقات، أسئلة مراجعة.</li>
+      <li>مكتبة الكلية، حد ٦ محاضرات يوميًا، تثبيت كتطبيق، صفحة توثيق، شروط وخصوصية.</li>
+      <li>تنزيل أي محاضرة كملف Markdown، وتنزيل نسخة كاملة من البيانات JSON.</li>
+    </ul>
+  </div>
+
+  <h2 id="credits">١٠ · الحقوق والإسناد</h2>
+  <p>معيدك من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a>. الفكرة مستوحاة من منصة «المعيد» على <a href="https://mo3eed.mo3eed.workers.dev/" rel="noopener nofollow">mo3eed.mo3eed.workers.dev</a>؛ الكود والتصميم والنصوص هنا مكتوبة من الصفر، ومن غير نسخ كود أو محتوى أو صور من الموقع الأصلي.</p>
+  <p>مكتبة قراءة الـ PDF مفتوحة المصدر (pdf.js) وبتتحمّل من شبكة توصيل عامة عند أول استخدام.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">AK</span>
+      <div>
+        <strong>معيدك — Mo3eedak AK</strong>
+        <p>مساعدك الأكاديمي · من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a></p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="روابط">
+      <a href="docs.html">التوثيق</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+      <a href="demo.html">محاضرة تجريبية</a>
+    </nav>
+    <p class="footer-credit">الفكرة مستوحاة من منصة «المعيد» (<a href="https://mo3eed.mo3eed.workers.dev/" rel="noopener nofollow">mo3eed.mo3eed.workers.dev</a>) — التصميم والكود والكلام هنا كله جديد، من غير نسخ كود أو محتوى.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/analyze.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+</body>
+</html>
