@@ -159,7 +159,8 @@
     html += '<div class="lec-head">' +
       '<div><h1>' + esc(lec.title) + '</h1>' +
       '<p class="lec-meta">' + esc(lec.course || 'بدون مادة') + ' · ' + esc(lec.college || '') + ' · ' + AK.arDate(lec.createdAt) +
-      ' · ' + AK.num(r.stats.words) + ' كلمة · قراءة ' + r.stats.minutes + ' دقيقة</p></div>' +
+      ' · ' + AK.num(r.stats.words) + ' كلمة · قراءة ' + r.stats.minutes + ' دقيقة · ' +
+      (r.source === 'ai' ? '<span class="engine-badge">شرح بالذكاء الاصطناعي</span>' : '<span class="engine-badge local">تحليل محلي</span>') + '</p></div>' +
       '<div class="lec-actions">' +
         '<button class="btn btn-ghost btn-sm" id="copy-md" type="button">نسخ الملخص</button>' +
         '<button class="btn btn-ghost btn-sm" id="download-md" type="button">تنزيل .md</button>' +
@@ -484,10 +485,16 @@
         setStatus('بنحلل المحاضرة…', 'busy');
         return new Promise(function (resolve) { setTimeout(function () { resolve(text); }, 60); });
       }).then(function (text) {
-        var result = AN.run(text);
-        if (!result.ok) {
-          throw { code: 'text_short', message: AK.ERR.text_short };
-        }
+        setStatus('بنحلل المحاضرة…', 'busy');
+        var aiJob = (window.AKAI && window.AKAI.analyze) ? window.AKAI.analyze(text, title).catch(function () { return null; }) : Promise.resolve(null);
+        return aiJob.then(function (ai) {
+          var result = (ai && ai.ok) ? ai : AN.run(text);
+          if (!result || !result.ok) throw { code: 'text_short', message: AK.ERR.text_short };
+          return { result: result, text: text };
+        });
+      }).then(function (pack) {
+        var result = pack.result;
+        var text = pack.text;
         var rec = {
           title: title,
           course: course === 'أخرى' ? ($('#course-other').value.trim() || 'مادة تانية') : course,

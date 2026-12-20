@@ -4,7 +4,7 @@ const SHELL = [
   'index.html', 'login.html', 'register.html', 'app.html', 'lecture.html',
   'library.html', 'account.html', 'docs.html', 'demo.html', 'privacy.html',
   'terms.html', 'offline.html', 'manifest.webmanifest',
-  'style.css', 'core.js', 'analyze.js', 'pdfx.js', 'ui.js', 'icon-192.png', 'icon-512.png', 'amer.jpg'
+  'style.css', 'core.js', 'analyze.js', 'ai.js', 'pdfx.js', 'ui.js', 'icon-192.png', 'icon-512.png', 'amer.jpg'
 ];
 
 self.addEventListener('install', (event) => {

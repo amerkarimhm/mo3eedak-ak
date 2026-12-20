@@ -358,3 +358,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+.engine-badge { background: var(--ok-soft); color: var(--ok); border-radius: 999px; padding: .05rem .5rem; font-size: .72rem; font-weight: 600; }
+.engine-badge.local { background: var(--primary-soft); color: var(--primary-dark); }
