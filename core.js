@@ -6,11 +6,11 @@
   'use strict';
 
   var SITE = {
-    brand: 'معيدك',
-    brandLatin: 'Mo3eedak AK',
+    brand: 'Mo3eedak',
+    brandLatin: 'Mo3eedak — Amer Karim',
     tagline: 'مساعدك الأكاديمي',
     owner: 'Eng Amer Karim',
-    siteUrl: 'https://mo3eedak-ak.vercel.app/',
+    siteUrl: 'https://mo3eedak.pages.dev/',
     original: 'https://mo3eed.mo3eed.workers.dev/'
   };
 

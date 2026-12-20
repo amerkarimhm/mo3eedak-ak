@@ -93,7 +93,7 @@ Chrome / Edge / Safari / Firefox الحديثة. WebCrypto وlocalStorage وServ
 
 ## النشر
 
-- **Vercel:** استورد الريبو، Framework = Other، Output = الجذر. `vercel.json` فيه `cleanUrls` وكاش لـ `sw.js`.
+- **Cloudflare Pages (الأساسي):** Workers & Pages → Create → Pages → Upload assets → ارفع `mo3eedak.zip`. بعد كده Settings → Bindings → Workers AI باسم `AI`.
 - **GitHub Pages:** Settings → Pages → Branch `main` / root. اللينكات `.html` شغالة زي ما هي.
 
 ## الحقوق والإسناد

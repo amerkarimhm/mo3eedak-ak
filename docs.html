@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التوثيق · معيدك AK</title>
-<meta name="description" content="التوثيق الكامل لمعيدك AK: طريقة العمل، المحرك، الحدود ورسايل الأخطاء، الخصوصية، التقنية، والتغييرات.">
+<title>التوثيق · Mo3eedak</title>
+<meta name="description" content="التوثيق الكامل لMo3eedak: طريقة العمل، المحرك، الحدود ورسايل الأخطاء، الخصوصية، التقنية، والتغييرات.">
 <meta name="author" content="Eng Amer Karim">
 <meta name="theme-color" content="#F2ECFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mo3eedak — Amer Karim">
+<meta property="og:title" content="التوثيق · Mo3eedak">
+<meta property="og:description" content="التوثيق الكامل لMo3eedak: طريقة العمل، المحرك، الحدود ورسايل الأخطاء، الخصوصية، التقنية، والتغييرات.">
+<meta property="og:url" content="https://mo3eedak.pages.dev/docs.html">
+<meta property="og:image" content="https://mo3eedak.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -40,7 +47,7 @@
 <main class="page">
 <section class="wrap doc">
   <h1>التوثيق الكامل</h1>
-  <p class="lead">كل حاجة عن معيدك AK: إيه هو، إزاي بيشتغل من جوه، حدوده، وازاي بياناتك بتتخزن.</p>
+  <p class="lead">كل حاجة عن Mo3eedak: إيه هو، إزاي بيشتغل من جوه، حدوده، وازاي بياناتك بتتخزن.</p>
 
   <nav class="doc-nav" aria-label="محتويات التوثيق">
     <a href="#what">١ · إيه هو</a>
@@ -55,8 +62,8 @@
     <a href="#credits">١٠ · الحقوق والإسناد</a>
   </nav>
 
-  <h2 id="what">١ · إيه هو معيدك</h2>
-  <p>معيدك مساعد دراسي عربي: بتاخد محاضرة (ملف PDF أو نص)، وبيطلعلك منها أربع حاجات — <strong>ملخص</strong>، <strong>شرح مقسّم بالأقسام</strong>، <strong>مصطلحات</strong> مع الجملة اللي بتعرّفها، و<strong>أسئلة مراجعة</strong> (اختيار من متعدد، صح/خطأ، وأسئلة مقالية قصيرة) مع الإجابة والمصدر من المحاضرة نفسها.</p>
+  <h2 id="what">١ · إيه هو Mo3eedak</h2>
+  <p>Mo3eedak مساعد دراسي عربي: بتاخد محاضرة (ملف PDF أو نص)، وبيطلعلك منها أربع حاجات — <strong>ملخص</strong>، <strong>شرح مقسّم بالأقسام</strong>، <strong>مصطلحات</strong> مع الجملة اللي بتعرّفها، و<strong>أسئلة مراجعة</strong> (اختيار من متعدد، صح/خطأ، وأسئلة مقالية قصيرة) مع الإجابة والمصدر من المحاضرة نفسها.</p>
   <p>الهدف إنك تراجع أسرع من غير ما تسيب المحاضرة: كل جملة في الملخص وكل إجابة سؤال مأخوذة من نصك إنت، مش من معرفة عامة.</p>
 
   <h2 id="how">٢ · إزاي بيشتغل</h2>
@@ -96,7 +103,7 @@
 
   <h2 id="data">٥ · البيانات والخصوصية</h2>
   <p>الحساب والمحاضرات ونتايج التحليل كلهم متخزنين في <strong>متصفحك إنت</strong> (localStorage)، ومش بيتبعتوا لأي سيرفر. الباسورد بيتخزن مشفّر بـ PBKDF2-SHA256 مع ملح عشوائي لكل حساب، ومش بيتحفظ كنص.</p>
-  <p>الاستثناء الوحيد: أول مرة تقرا PDF، المتصفح بينزّل مكتبة قراءة الـ PDF (pdf.js) من شبكة توصيل عامة. الملف نفسه مبيتبعتش لأي مكان — بيتقرا على جهازك.</p>
+  <p>الاستثناءان الوحيدان: أول مرة تقرا PDF، المتصفح بينزّل مكتبة قراءة الـ PDF (pdf.js) من شبكة توصيل عامة؛ ووقت التحليل بالذكاء الاصطناعي، نص المحاضرة بيتبعت لدالة الموقع نفسها اللي بتكلم Workers AI على كلاودفلير وترجّع النتيجة. الملف نفسه مبيتبعتش لأي مكان — بيتقرا على جهازك.</p>
   <p>يعني: لو مسحت بيانات المتصفح، حسابك ومحاضراتك بيروحوا معاها. عشان كده في صفحة «حسابي» زرار <strong>تنزيل نسخة من بياناتي</strong> بينزّلك كل حاجة في ملف JSON.</p>
 
   <h2 id="library">٦ · مكتبة الكلية</h2>
@@ -104,11 +111,14 @@
   <p>المكتبة بتشتغل على الجهاز الواحد في النسخة دي. لو عايز مكتبة بين أجهزة وطلاب مختلفين، ده محتاج قاعدة بيانات على سيرفر — وده قرار منفصل.</p>
 
   <h2 id="pwa">٧ · التطبيق على الموبايل</h2>
-  <p>معيدك قابل للتثبيت كتطبيق: من قايمة المتصفح اختار «إضافة للشاشة الرئيسية» (أو زرار التثبيت في صفحة الدخول). التطبيق بيفتح من غير شريط المتصفح، وفيه صفحة «مفيش نت» لو النت قطع.</p>
+  <p>Mo3eedak قابل للتثبيت كتطبيق: من قايمة المتصفح اختار «إضافة للشاشة الرئيسية» (أو زرار التثبيت في صفحة الدخول). التطبيق بيفتح من غير شريط المتصفح، وفيه صفحة «مفيش نت» لو النت قطع.</p>
 
   <h2 id="tech">٨ · التقنية والملفات</h2>
   <ul class="points">
     <li><strong>بدون أي فريموورك:</strong> HTML + CSS + JavaScript عادي، من غير خطوة بناء.</li>
+    <li><strong>الاستضافة:</strong> Cloudflare Pages (رفع مباشر). فيرسل اتساب لأن تسجيل الدخول ليه اتقفل (جهاز الـCLI مش بيكمّل الموافقة، وربط جيت هاب بيفتح نافذة فاضية)، وكلاودفلير بيدّي نفس النتيجة بمجهود أقل.</li>
+    <li><strong>الذكاء الاصطناعي:</strong> Cloudflare Workers AI عن طريق Pages Function واحدة (<code>_worker.js</code>) مع binding اسمه <code>AI</code> من إعدادات المشروع — مفيش أي مفتاح في الكود أو الريبو.</li>
+    <li><strong>سرعة التحليل:</strong> التلخيص متقسّم ٤ طلبات قصيرة بالتوازي (ملخص / شرح / مصطلحات / أسئلة) بدل رد واحد طويل، فكل طلب بيرجع في ثواني.</li>
     <li><code>analyze.js</code> — محرك التحليل (ملخص، شرح، مصطلحات، بطاقات، أسئلة).</li>
     <li><code>core.js</code> — الحسابات، التخزين، الكتالوج، الحدود اليومية.</li>
     <li><code>pdfx.js</code> — قراءة الـ PDF والنصوص.</li>
@@ -128,7 +138,7 @@
   </div>
 
   <h2 id="credits">١٠ · الحقوق والإسناد</h2>
-  <p>معيدك من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a>. الفكرة مستوحاة من منصة «المعيد» على <a href="https://mo3eed.mo3eed.workers.dev/" rel="noopener nofollow">mo3eed.mo3eed.workers.dev</a>؛ الكود والتصميم والنصوص هنا مكتوبة من الصفر، ومن غير نسخ كود أو محتوى أو صور من الموقع الأصلي.</p>
+  <p>Mo3eedak من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a>. الفكرة مستوحاة من منصة «المعيد» على <a href="https://mo3eed.mo3eed.workers.dev/" rel="noopener nofollow">mo3eed.mo3eed.workers.dev</a>؛ الكود والتصميم والنصوص هنا مكتوبة من الصفر، ومن غير نسخ كود أو محتوى أو صور من الموقع الأصلي.</p>
   <p>مكتبة قراءة الـ PDF مفتوحة المصدر (pdf.js) وبتتحمّل من شبكة توصيل عامة عند أول استخدام.</p>
 </section>
 </main>
@@ -137,7 +147,7 @@
     <div class="footer-brand">
       <span class="brand-mark small" aria-hidden="true">AK</span>
       <div>
-        <strong>معيدك — Mo3eedak AK</strong>
+        <strong>Mo3eedak — Amer Karim</strong>
         <p>مساعدك الأكاديمي · من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a></p>
       </div>
     </div>

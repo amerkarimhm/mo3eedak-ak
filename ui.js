@@ -59,7 +59,7 @@
       '<div class="wrap header-inner">' +
         '<a class="brand" href="' + (user ? 'app.html' : 'login.html') + '">' +
           '<span class="brand-mark" aria-hidden="true">AK</span>' +
-          '<span class="brand-text"><strong>معيدك</strong><small>Eng Amer Karim</small></span>' +
+          '<span class="brand-text"><strong>Mo3eedak</strong><small>Amer Karim</small></span>' +
         '</a>' +
         '<nav class="main-nav" aria-label="التنقل">' +
           (user
@@ -177,7 +177,9 @@
     /* ملخص */
     html += '<section class="tab-panel active" data-panel="summary">';
     html += '<ul class="points">' + r.summary.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
-    html += '<p class="hint">الملخص استخلاصي: بيختار أهم جمل المحاضرة بنفس صياغتها، من غير ما يضيف معلومة مش موجودة.</p>';
+    html += '<p class="hint">' + (r.source === 'ai'
+      ? 'الملخص من الذكاء الاصطناعي: بيعيد صياغة أهم أفكار المحاضرة من النص نفسه، من غير ما يضيف معلومة مش موجودة.'
+      : 'الملخص استخلاصي: بيختار أهم جمل المحاضرة بنفس صياغتها، من غير ما يضيف معلومة مش موجودة.') + '</p>';
     html += '</section>';
 
     /* شرح */
