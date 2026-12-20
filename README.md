@@ -41,8 +41,7 @@
 ├── index.html · login.html · register.html · app.html · lecture.html
 ├── library.html · account.html · docs.html · demo.html
 ├── privacy.html · terms.html · offline.html
-├── assets/
-│   ├── css/style.css        التصميم (فاتح، لافندر، RTL)
+├──         التصميم (فاتح، لافندر، RTL)
 │   └── js/
 │       ├── analyze.js       محرك التحليل (ملخص، شرح، مصطلحات، بطاقات، أسئلة)
 │       ├── core.js          الحسابات، التخزين، الكتالوج، الحدود

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول · معيدك AK</title>
+<meta name="description" content="ادخل على حسابك في معيدك AK، أو جرّب محاضرة من غير حساب.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#F2ECFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy", "بشمهندس عامر كريم", "Amer Karim", "Eng. Amer Karim", "عامر كريم", "AK125"],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": ["Web development", "JavaScript", "Physics simulations", "Mathematics", "Chemistry", "Engineering calculations", "Educational technology", "3D graphics (three.js)"],
+  "sameAs": ["https://cv-amer.vercel.app/", "https://github.com/amerkarim114-hab", "https://github.com/amerkarimhm", "https://www.youtube.com/@Elfolazy", "https://www.instagram.com/amer_karim181/", "https://www.facebook.com/eng.amer.karim.eg", "https://huggingface.co/AmerKarim114", "https://sites.google.com/view/engamerkarim", "https://amer-karim-projects.pages.dev/", "https://eng-amer-karim.vercel.app/all-projects/"]
+}
+</script>
+</head>
+<body data-page="login">
+<header id="site-header" class="site-header"></header>
+<main class="page">
+<section class="wrap auth-wrap">
+  <div class="auth-card">
+    <div class="auth-side">
+      <span class="brand-mark big" aria-hidden="true">AK</span>
+      <h2>معيدك</h2>
+      <p class="auth-tag">مساعدك الأكاديمي · Eng Amer Karim</p>
+      <ul class="auth-points">
+        <li>تلخيص وشرح ومصطلحات وأسئلة من محاضرتك</li>
+        <li>محاضراتك محفوظة في حسابك</li>
+        <li>مكتبة مشتركة مع طلاب كليتك</li>
+      </ul>
+      <button class="btn btn-ghost btn-sm" data-install hidden type="button">ثبّت معيدك على موبايلك</button>
+      <a class="btn btn-ghost btn-sm" href="demo.html">جرّب محاضرة من غير حساب</a>
+    </div>
+    <div class="auth-main">
+      <h1>تسجيل الدخول</h1>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">الإيميل</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label for="password">الباسورد</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <div class="form-msg" role="alert"></div>
+        <button class="btn btn-primary full" type="submit">دخول</button>
+      </form>
+      <p class="auth-alt">مفيش حساب؟ <a href="register.html">سجّل في دقيقة</a></p>
+      <p class="auth-legal">باستخدامك معيدك إنت موافق على <a href="terms.html">الشروط</a> و<a href="privacy.html">الخصوصية</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">AK</span>
+      <div>
+        <strong>معيدك — Mo3eedak AK</strong>
+        <p>مساعدك الأكاديمي · من إنشاء <a href="https://eng-amer-karim.vercel.app/" rel="noopener">Eng Amer Karim</a></p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="روابط">
+      <a href="docs.html">التوثيق</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+      <a href="demo.html">محاضرة تجريبية</a>
+    </nav>
+    <p class="footer-credit">الفكرة مستوحاة من منصة «المعيد» (<a href="https://mo3eed.mo3eed.workers.dev/" rel="noopener nofollow">mo3eed.mo3eed.workers.dev</a>) — التصميم والكود والكلام هنا كله جديد، من غير نسخ كود أو محتوى.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="core.js" defer></script>
+  <script src="analyze.js" defer></script>
+  <script src="ui.js" defer></script>
+</body>
+</html>
