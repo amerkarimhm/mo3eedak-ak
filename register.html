@@ -6,7 +6,7 @@
 <title>تسجيل جديد · Mo3eedak</title>
 <meta name="description" content="اعمل حساب في Mo3eedak: جامعتك وكليتك وسنتك وموادك، وبعدها تلخيص وشرح وأسئلة لكل محاضرة.">
 <meta name="author" content="Eng Amer Karim">
-<meta name="theme-color" content="#F2ECFF">
+<meta name="theme-color" content="#f6f6f0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mo3eedak — Amer Karim">
 <meta property="og:title" content="تسجيل جديد · Mo3eedak">
@@ -46,36 +46,73 @@
 <header id="site-header" class="site-header"></header>
 <main class="page">
 <section class="wrap form-wrap">
-  <div class="panel">
-    <h1>تسجيل جديد</h1>
-    <p class="lead">البيانات دي بتظبط موادك وبتخلي مكتبة الكلية تشتغل صح.</p>
+  <div class="panel auth-card">
+    <div class="steps-bar" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <div class="step-line"><strong id="step-title">الخطوة 1 من 3 · بياناتك</strong><span id="step-next">بعدها: جامعتك</span></div>
     <form id="register-form" novalidate>
-      <div class="grid-2">
+      <section class="step" data-step="1">
+        <p class="auth-alt" style="margin:0 0 .9rem">مش متأكد؟ <a href="demo.html">جرّب Mo3eedak من غير حساب الأول</a></p>
         <div class="field"><label for="name">الاسم بالكامل *</label><input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد"></div>
         <div class="field"><label for="email">الإيميل *</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
         <div class="field"><label for="password">الباسورد * <small>(٨ حروف على الأقل)</small></label><input id="password" name="password" type="password" autocomplete="new-password" placeholder="••••••••"></div>
-        <div class="field"><label for="studentId">الرقم الجامعي</label><input id="studentId" name="studentId" type="text" inputmode="numeric" placeholder="اختياري"></div>
-        <div class="field"><label for="uni">الجامعة *</label><select id="uni" name="uni"><option value="">اختار الجامعة</option></select></div>
-        <div class="field"><label for="college">الكلية *</label><select id="college" name="college"><option value="">اختار الكلية</option></select></div>
-        <div class="field"><label for="year">السنة الدراسية *</label><select id="year" name="year"><option value="">اختار السنة</option></select></div>
-        <div class="field"><label for="section">نوع السكشن</label>
-          <select id="section" name="section">
-            <option value="weekly">أسبوعي عادي (جدول واحد)</option>
-            <option value="biweekly">أسبوع أونلاين + أسبوع جامعة</option>
-          </select>
+        <div class="field"><label for="studentId">الرقم الجامعي <small>اختياري</small></label><input id="studentId" name="studentId" type="text" inputmode="numeric" placeholder="اختياري"></div>
+        <button class="btn btn-primary full" type="button" data-go="2">التالي: جامعتك</button>
+      </section>
+
+      <section class="step" data-step="2" hidden>
+        <div class="field">
+          <label for="uni">الجامعة *</label>
+          <div class="picker" data-picker="uni">
+            <button type="button" class="picker-btn" data-open="uni">اختار الجامعة <span aria-hidden="true">▾</span></button>
+            <div class="picker-panel" data-panel="uni" hidden>
+              <div class="picker-chips" data-chips="uni"></div>
+              <input class="picker-search" data-search="uni" type="search" placeholder="دور بالحرف...">
+              <div class="picker-list" data-list="uni"></div>
+            </div>
+          </div>
+          <select id="uni" name="uni" class="native-hidden"><option value="">اختار الجامعة</option></select>
+          <p class="hint">اضغط القايمة واختار، أو «أخرى» لو مش موجودة.</p>
         </div>
-        <div class="field"><label for="gender">النوع</label>
-          <select id="gender" name="gender"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>
+        <div class="field">
+          <label for="college">الكلية *</label>
+          <div class="picker" data-picker="college">
+            <button type="button" class="picker-btn" data-open="college">اختار الكلية <span aria-hidden="true">▾</span></button>
+            <div class="picker-panel" data-panel="college" hidden>
+              <input class="picker-search" data-search="college" type="search" placeholder="دور بالحرف...">
+              <div class="picker-list" data-list="college"></div>
+            </div>
+          </div>
+          <select id="college" name="college" class="native-hidden"><option value="">اختار الكلية</option></select>
+          <p class="hint">اضغط القايمة واختار، أو «أخرى» لو مش موجودة.</p>
         </div>
-        <div class="field"><label for="semester">الفصل الحالي</label><input id="semester" name="semester" type="text" placeholder="مثال: الترم الأول ٢٠٢٦/٢٠٢٧"></div>
-      </div>
-      <div class="field">
-        <label>موادك * <small>(اختار مادة أو أكتر)</small></label>
-        <div id="courses" class="chips"><p class="hint">اختار الكلية الأول عشان تظهر موادها.</p></div>
-      </div>
-      <div class="form-msg" role="alert"></div>
-      <button class="btn btn-primary full" type="submit">إنشاء الحساب</button>
-      <p class="auth-alt">عندك حساب؟ <a href="login.html">ادخل</a></p>
+        <button class="btn btn-primary full" type="button" data-go="3">التالي: دراستك</button>
+        <button class="btn btn-ghost full" type="button" data-go="1">رجوع</button>
+      </section>
+
+      <section class="step" data-step="3" hidden>
+        <div class="grid-2">
+          <div class="field"><label for="year">السنة الدراسية *</label><select id="year" name="year"><option value="">اختار السنة</option></select></div>
+          <div class="field"><label for="semester">الفصل الحالي</label><input id="semester" name="semester" type="text" placeholder="مثال: خريف 2026"></div>
+          <div class="field"><label for="gender">النوع</label>
+            <select id="gender" name="gender"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>
+          </div>
+          <div class="field"><label for="section">نوع السكشن</label>
+            <select id="section" name="section">
+              <option value="weekly">أسبوعي عادي</option>
+              <option value="biweekly">أسبوع أونلاين + أسبوع جامعة</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="department">القسم <small>اختياري</small></label><input id="department" name="department" type="text" placeholder="اكتب القسم"></div>
+        <div class="field">
+          <label>موادك * <small>(اختار مادة أو أكتر)</small></label>
+          <div id="courses" class="chips"><p class="hint">اختار الكلية الأول عشان تظهر موادها.</p></div>
+        </div>
+        <div class="form-msg" role="alert"></div>
+        <button class="btn btn-primary full" type="submit">إنشاء الحساب</button>
+        <button class="btn btn-ghost full" type="button" data-go="2">رجوع</button>
+        <p class="auth-alt">عندك حساب؟ <a href="login.html">ادخل</a></p>
+      </section>
     </form>
   </div>
 </section>

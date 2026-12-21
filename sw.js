@@ -1,5 +1,5 @@
 /* معيدك AK — Service Worker: تخزين الصفحات الأساسية والعمل من غير نت */
-const CACHE = 'mo3eedak-ak-v1';
+const CACHE = 'mo3eedak-ak-v3';
 const SHELL = [
   'index.html', 'login.html', 'register.html', 'app.html', 'lecture.html',
   'library.html', 'account.html', 'docs.html', 'demo.html', 'privacy.html',
@@ -37,11 +37,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  /* ملفات ثابتة: الشبكة الأول (عشان أي تحديث يظهر فورًا)، والكاش لو مفيش نت */
   event.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+    fetch(req).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => undefined);
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(req).then((hit) => hit || Response.error()))
   );
 });

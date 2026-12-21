@@ -365,6 +365,109 @@
       var o = document.createElement('option'); o.value = y; o.textContent = y; yearSel.appendChild(o);
     });
 
+    /* ---------- خطوات التسجيل ---------- */
+    var steps = $$('.step', form);
+    var titles = ['الخطوة 1 من 3 · بياناتك', 'الخطوة 2 من 3 · جامعتك', 'الخطوة 3 من 3 · دراستك وموادك'];
+    var nexts = ['بعدها: جامعتك', 'بعدها: دراستك وموادك', 'آخر خطوة'];
+
+    function showStep(n) {
+      steps.forEach(function (sec) { sec.hidden = Number(sec.getAttribute('data-step')) !== n; });
+      $$('.steps-bar span', form).forEach(function (b, i) { b.classList.toggle('on', i < n); });
+      var t = $('#step-title'), nx = $('#step-next');
+      if (t) t.textContent = titles[n - 1];
+      if (nx) nx.textContent = nexts[n - 1];
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+
+    function checkStep(n) {
+      clearErrors(form);
+      if (n === 1) {
+        var nameEl = $('#name', form), emailEl = $('#email', form), passEl = $('#password', form);
+        if (nameEl.value.trim().length < 3) { fieldError(nameEl, 'اكتب اسمك بالكامل.'); nameEl.focus(); return false; }
+        if (!AK.validEmail(emailEl.value.trim())) { fieldError(emailEl, 'الإيميل مش صح.'); emailEl.focus(); return false; }
+        if (passEl.value.length < AK.LIMITS.passMin) { fieldError(passEl, 'الباسورد لازم ' + AK.LIMITS.passMin + ' حروف على الأقل.'); passEl.focus(); return false; }
+        return true;
+      }
+      if (n === 2) {
+        if (!uniSel.value) { toast('اختار جامعتك الأول.', 'error'); return false; }
+        if (!colSel.value) { toast('اختار كليتك الأول.', 'error'); return false; }
+        return true;
+      }
+      return true;
+    }
+
+    form.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-go]') : null;
+      if (!b) return;
+      var to = Number(b.getAttribute('data-go'));
+      if (to > 1 && !checkStep(to - 1)) return;
+      showStep(to);
+    });
+
+    /* ---------- القوايم المنسدلة (جامعة / كلية) ---------- */
+    function buildPicker(kind) {
+      var sel = kind === 'uni' ? uniSel : colSel;
+      var btn = $('[data-open="' + kind + '"]', form);
+      var panel = $('[data-panel="' + kind + '"]', form);
+      var list = $('[data-list="' + kind + '"]', form);
+      var search = $('[data-search="' + kind + '"]', form);
+      var chipsBox = $('[data-chips="' + kind + '"]', form);
+      if (!btn || !panel || !list) return;
+      var items = kind === 'uni'
+        ? AK.UNIVERSITIES.map(function (u) { return { v: u, sub: (AK.UNIVERSITY_TYPES && AK.UNIVERSITY_TYPES[u]) || '' }; })
+        : Object.keys(AK.COLLEGES).map(function (c) { return { v: c, sub: '' }; });
+      var filterType = 'all';
+
+      function render() {
+        var q = search ? String(search.value || '').trim() : '';
+        var rows = items.filter(function (it) {
+          if (kind === 'uni' && filterType !== 'all' && it.sub !== filterType) return false;
+          return !q || it.v.indexOf(q) !== -1;
+        });
+        list.innerHTML = rows.length ? rows.map(function (it) {
+          return '<button type="button" class="picker-row" data-val="' + esc(it.v) + '"><span>' + esc(it.v) + '</span>' +
+            (it.sub ? '<small>· ' + esc(it.sub) + '</small>' : '') + '</button>';
+        }).join('') : '<p class="hint">مفيش نتايج. جرّب حرف تاني أو اختار «أخرى».</p>';
+      }
+
+      if (kind === 'uni' && chipsBox) {
+        chipsBox.innerHTML = ['الكل', 'حكومية', 'أهلية', 'خاصة', 'تكنولوجية'].map(function (t, i) {
+          return '<button type="button" class="picker-chip' + (i === 0 ? ' on' : '') + '" data-type="' + (i === 0 ? 'all' : t) + '">' + t + '</button>';
+        }).join('');
+        chipsBox.addEventListener('click', function (e) {
+          var c = e.target.closest ? e.target.closest('[data-type]') : null;
+          if (!c) return;
+          filterType = c.getAttribute('data-type');
+          $$('.picker-chip', chipsBox).forEach(function (x) { x.classList.toggle('on', x === c); });
+          render();
+        });
+      }
+
+      btn.addEventListener('click', function () {
+        var willOpen = panel.hidden;
+        $$('.picker-panel', form).forEach(function (p) { p.hidden = true; });
+        panel.hidden = !willOpen;
+        if (willOpen) {
+          render();
+          if (search) { search.value = ''; setTimeout(function () { try { search.focus(); } catch (e) {} }, 40); }
+        }
+      });
+      if (search) search.addEventListener('input', render);
+      list.addEventListener('click', function (e) {
+        var row = e.target.closest ? e.target.closest('[data-val]') : null;
+        if (!row) return;
+        var v = row.getAttribute('data-val');
+        sel.value = v;
+        btn.innerHTML = esc(v) + ' <span aria-hidden="true">▾</span>';
+        panel.hidden = true;
+        sel.dispatchEvent(new Event('change'));
+      });
+      render();
+    }
+    buildPicker('uni');
+    buildPicker('college');
+
+    /* ---------- المواد ---------- */
     function renderCourses() {
       var list = AK.COLLEGES[colSel.value] || [];
       chosen = [];
@@ -389,6 +492,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       clearErrors(form); clearFormMsg(form);
+      if (!checkStep(1)) { showStep(1); return; }
+      if (!checkStep(2)) { showStep(2); return; }
+      if (!yearSel.value) { toast('اختار سنتك الدراسية.', 'error'); showStep(3); return; }
+      if (!chosen.length) { toast('اختار مادة واحدة على الأقل.', 'error'); showStep(3); return; }
       var data = {
         name: $('#name', form).value,
         email: $('#email', form).value,
@@ -400,6 +507,7 @@
         section: $('#section', form).value,
         gender: $('#gender', form).value,
         semester: $('#semester', form).value,
+        department: $('#department', form) ? $('#department', form).value : '',
         courses: chosen
       };
       var btn = $('button[type="submit"]', form);
@@ -408,7 +516,9 @@
         location.href = 'app.html';
       }).catch(function (err) {
         btn.disabled = false; btn.textContent = 'إنشاء الحساب';
-        var map = { name_short: '#name', email_bad: '#email', email_taken: '#email', pass_short: '#password', uni_required: '#uni', college_required: '#college', year_required: '#year' };
+        var map = { name_short: '#name', email_bad: '#email', email_taken: '#email', pass_short: '#password', uni_required: '#uni', college_required: '#college', year_required: '#year', courses_required: '#courses' };
+        if (err.code === 'email_taken') showStep(1);
+        if (err.code === 'uni_required' || err.code === 'college_required') showStep(2);
         if (map[err.code] && $(map[err.code], form)) fieldError($(map[err.code], form), err.message);
         else formMsg(form, err.message || AK.ERR.generic, 'error');
       });
